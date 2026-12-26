@@ -19,16 +19,32 @@ if (env.nodeEnv === 'production') {
 app.use(helmet());
 
 app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow same-origin / curl / Postman requests with no Origin header
-      if (!origin || env.clientOrigins.includes(origin)) {
-        return callback(null, true);
+  cors((req, callback) => {
+    const origin = req.headers.origin;
+    const requestHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+
+    let isAllowed = !origin || env.clientOrigins.includes(origin);
+
+    // Always allow true same-origin requests (e.g. frontend & API served on the same Vercel domain)
+    if (!isAllowed && origin && requestHost) {
+      try {
+        if (new URL(origin).host === requestHost) {
+          isAllowed = true;
+        }
+      } catch {
+        isAllowed = false;
       }
-      return callback(new Error('Not allowed by CORS'));
-    },
-    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    }
+
+    if (isAllowed) {
+      return callback(null, {
+        origin: true,
+        methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+      });
+    }
+
+    return callback(new Error('Not allowed by CORS'));
   })
 );
 

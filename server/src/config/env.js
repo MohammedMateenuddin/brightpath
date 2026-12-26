@@ -20,7 +20,13 @@ if (
   process.exit(1);
 }
 
-const vercelOrigin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null;
+const vercelOrigins = [
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : null,
+].filter(Boolean);
+
 const configuredOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
@@ -31,9 +37,7 @@ export const env = {
   port: Number(process.env.PORT) || 5000,
   supabaseUrl: process.env.SUPABASE_URL,
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-  clientOrigins: vercelOrigin
-    ? [...new Set([...configuredOrigins, vercelOrigin])]
-    : configuredOrigins,
+  clientOrigins: [...new Set([...configuredOrigins, ...vercelOrigins])],
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
 };
