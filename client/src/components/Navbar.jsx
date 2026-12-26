@@ -5,10 +5,10 @@ import { siteConfig } from '../config/siteConfig';
 import { useAuth } from '../context/AuthContext';
 
 const navLinks = [
-  { label: 'Why Us', href: '#problem-solution' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Subjects', href: '#classes-subjects' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Why Us', href: '/#problem-solution' },
+  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'Subjects', href: '/#classes-subjects' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
 export default function Navbar() {
@@ -29,16 +29,16 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded-lg"
+          className="flex min-w-0 items-center gap-2.5 text-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded-lg"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
             <GraduationCap className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-bold tracking-tight sm:text-base">
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-sm font-bold tracking-tight sm:text-base">
               {siteConfig.brandName}
             </span>
-            <span className="block text-[11px] font-medium text-stone-500">
+            <span className="block truncate text-[11px] font-medium text-stone-500">
               {siteConfig.tagline}
             </span>
           </span>
@@ -94,18 +94,18 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
           {user ? (
             <Link
               to={dashboardPath}
-              className="rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex min-h-[40px] items-center rounded-lg bg-teal-700 px-3.5 text-xs font-semibold text-white"
             >
               Dashboard
             </Link>
           ) : (
             <Link
               to="/login"
-              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-stone-300 bg-white px-3.5 text-xs font-semibold text-stone-700"
             >
               Login
             </Link>

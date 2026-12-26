@@ -54,7 +54,7 @@ export default function LoginPage() {
   }
 
   const inputClass = (hasError) =>
-    `mt-1.5 block min-h-[48px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-xs transition-colors placeholder:text-stone-400 focus:outline-none focus:ring-2 ${
+    `mt-1.5 block min-h-[48px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-stone-900 shadow-xs transition-colors placeholder:text-stone-400 focus:outline-none focus:ring-2 sm:text-sm ${
       hasError
         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
         : 'border-stone-300 focus:border-teal-700 focus:ring-teal-100'

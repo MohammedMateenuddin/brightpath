@@ -10,9 +10,25 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-surface);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep smooth anchor scrolling clear of the sticky navbar */
+section[id],
+div[id="contact"] {
+  scroll-margin-top: 5rem;
+}
+
+/* Prevent date inputs from overflowing narrow mobile cards */
+input[type="date"] {
+  min-width: 0;
+  max-width: 100%;
 }

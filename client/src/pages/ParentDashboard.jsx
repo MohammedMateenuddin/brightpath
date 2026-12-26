@@ -183,13 +183,13 @@ export default function ParentDashboard() {
         ) : overview ? (
           <div className="mt-6 space-y-6">
             {/* Student banner */}
-            <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-xl font-extrabold text-stone-900">
+            <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4 sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h2 className="break-words text-xl font-extrabold text-stone-900">
                     {overview.student.name}
                   </h2>
-                  <p className="text-sm text-stone-700">
+                  <p className="break-words text-sm text-stone-700">
                     Class {overview.student.studentClass}
                     {overview.student.subjects?.length
                       ? ` · ${overview.student.subjects.join(', ')}`
@@ -202,7 +202,7 @@ export default function ParentDashboard() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 sm:w-auto"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Ask Tutor
@@ -212,9 +212,9 @@ export default function ParentDashboard() {
 
             {/* Key stats strip (computed strictly from real DB records) */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-              <div className="rounded-2xl border border-stone-200 bg-white p-4">
+              <div className="rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4">
                 <p className="text-xs font-medium text-stone-500">Attendance</p>
-                <p className="mt-1 text-2xl font-extrabold text-teal-700">
+                <p className="mt-1 text-xl font-extrabold text-teal-700 sm:text-2xl">
                   {attSummary?.percentage !== null && attSummary?.percentage !== undefined
                     ? `${attSummary.percentage}%`
                     : '—'}
@@ -224,9 +224,9 @@ export default function ParentDashboard() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-white p-4">
+              <div className="rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4">
                 <p className="text-xs font-medium text-stone-500">Latest Score</p>
-                <p className="mt-1 text-2xl font-extrabold text-stone-900">
+                <p className="mt-1 text-xl font-extrabold text-stone-900 sm:text-2xl">
                   {latestScore ? `${latestScore.score}/${latestScore.maxScore}` : '—'}
                 </p>
                 <p className="mt-0.5 text-[11px] text-stone-500">
@@ -234,9 +234,11 @@ export default function ParentDashboard() {
                 </p>
               </div>
 
-              <div className="col-span-2 rounded-2xl border border-stone-200 bg-white p-4 sm:col-span-1">
+              <div className="col-span-2 rounded-2xl border border-stone-200 bg-white p-3.5 sm:col-span-1 sm:p-4">
                 <p className="text-xs font-medium text-stone-500">Pending Homework</p>
-                <p className="mt-1 text-2xl font-extrabold text-amber-700">{pendingHw.length}</p>
+                <p className="mt-1 text-xl font-extrabold text-amber-700 sm:text-2xl">
+                  {pendingHw.length}
+                </p>
                 <p className="mt-0.5 text-[11px] text-stone-500">
                   {pendingHw.length === 0 ? 'All caught up' : 'Needs attention'}
                 </p>
@@ -275,15 +277,17 @@ export default function ParentDashboard() {
                     {pendingHw.map((hw) => (
                       <li
                         key={hw.id}
-                        className="flex items-start justify-between gap-2 rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 text-sm"
+                        className="flex items-start justify-between gap-2.5 rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 text-sm"
                       >
-                        <div>
-                          <p className="font-semibold text-stone-900">{hw.title}</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="break-words font-semibold text-stone-900">{hw.title}</p>
                           <p className="text-xs text-stone-600">
                             {hw.subject} · Due {hw.dueDate}
                           </p>
                         </div>
-                        <StatusBadge status={hw.status} />
+                        <span className="shrink-0">
+                          <StatusBadge status={hw.status} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -298,15 +302,17 @@ export default function ParentDashboard() {
                       {recentHw.slice(0, 6).map((hw) => (
                         <li
                           key={hw.id}
-                          className="flex items-start justify-between gap-2 rounded-xl border border-stone-100 bg-stone-50 p-3 text-xs"
+                          className="flex items-start justify-between gap-2.5 rounded-xl border border-stone-100 bg-stone-50 p-3 text-xs"
                         >
-                          <div>
-                            <p className="font-semibold text-stone-800">{hw.title}</p>
+                          <div className="min-w-0 flex-1">
+                            <p className="break-words font-semibold text-stone-800">{hw.title}</p>
                             <p className="text-stone-500">
                               {hw.subject} · Due {hw.dueDate}
                             </p>
                           </div>
-                          <StatusBadge status={hw.status} />
+                          <span className="shrink-0">
+                            <StatusBadge status={hw.status} />
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -363,12 +369,14 @@ export default function ParentDashboard() {
                   {overview.attendance.recent.map((att) => (
                     <li
                       key={att.id}
-                      className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-stone-100 bg-stone-50 px-3.5 py-2.5 text-xs"
                     >
-                      <span className="font-medium text-stone-700">
+                      <span className="min-w-0 truncate font-medium text-stone-700">
                         {att.date} · {att.subject}
                       </span>
-                      <StatusBadge status={att.status} />
+                      <span className="shrink-0">
+                        <StatusBadge status={att.status} />
+                      </span>
                     </li>
                   ))}
                 </ul>

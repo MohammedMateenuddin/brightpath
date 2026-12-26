@@ -12,7 +12,7 @@ function CustomTooltip({ active, payload }) {
   if (!active || !payload || payload.length === 0) return null;
   const item = payload[0].payload;
   return (
-    <div className="rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs shadow-md">
+    <div className="max-w-[210px] rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs shadow-md">
       <p className="font-bold text-stone-900">{item.title}</p>
       <p className="text-stone-500">
         {item.subject} · {item.date}
@@ -39,9 +39,9 @@ export default function ScoreChart({ scores }) {
   }));
 
   return (
-    <div className="h-60 w-full">
+    <div className="h-52 w-full sm:h-60">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}>
+        <AreaChart data={chartData} margin={{ top: 10, right: 8, left: -22, bottom: 0 }}>
           <defs>
             <linearGradient id="scoreFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#0f766e" stopOpacity={0.22} />
@@ -51,6 +51,8 @@ export default function ScoreChart({ scores }) {
           <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
           <XAxis
             dataKey="shortLabel"
+            interval="preserveStartEnd"
+            minTickGap={18}
             tick={{ fontSize: 11, fill: '#78716c' }}
             tickLine={false}
             axisLine={{ stroke: '#d6d3d1' }}

@@ -36,7 +36,7 @@ function buildParentWhatsAppUrl(phone, text) {
 }
 
 const inputClass =
-  'mt-1 block min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-100';
+  'mt-1 block min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-base text-stone-900 placeholder:text-stone-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-100 sm:text-sm';
 
 function Toast({ toast, onDismiss }) {
   if (!toast) return null;
@@ -44,17 +44,17 @@ function Toast({ toast, onDismiss }) {
   return (
     <div
       role="status"
-      className={`mb-5 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium ${
+      className={`mb-5 flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium ${
         isError
           ? 'border-red-200 bg-red-50 text-red-800'
           : 'border-emerald-200 bg-emerald-50 text-emerald-800'
       }`}
     >
-      <span>{toast.message}</span>
+      <span className="min-w-0 break-words">{toast.message}</span>
       <button
         type="button"
         onClick={onDismiss}
-        className="text-xs font-bold underline opacity-80 hover:opacity-100"
+        className="shrink-0 text-xs font-bold underline opacity-80 hover:opacity-100"
       >
         Dismiss
       </button>
@@ -90,18 +90,18 @@ function DemoCard({ demo, token, onUpdated, notify }) {
   }
 
   return (
-    <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+    <article className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:p-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-bold text-stone-900">{demo.studentName}</h3>
+            <h3 className="break-words text-base font-bold text-stone-900">{demo.studentName}</h3>
             <StatusBadge status={demo.status} />
           </div>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 break-words text-sm text-stone-600">
             Parent: <span className="font-semibold text-stone-800">{demo.parentName}</span> · Class{' '}
             {demo.studentClass} · {demo.subject}
           </p>
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 break-words text-xs text-stone-500">
             Preferred: {demo.preferredDate} ({demo.preferredTime}) · Phone: {demo.phone}
           </p>
         </div>
@@ -113,7 +113,7 @@ function DemoCard({ demo, token, onUpdated, notify }) {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+          className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 sm:w-auto"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           WhatsApp
@@ -476,23 +476,35 @@ export default function TutorDashboard() {
         </div>
 
         {/* Summary strip */}
-        <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs font-medium text-stone-500">New Demos</p>
-            <p className="mt-1 text-2xl font-extrabold text-amber-700">{newDemosCount}</p>
+        <div className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div className="rounded-2xl border border-stone-200 bg-white p-3 sm:p-4">
+            <p className="text-[11px] font-medium leading-tight text-stone-500 sm:text-xs">
+              New Demos
+            </p>
+            <p className="mt-1 text-xl font-extrabold text-amber-700 sm:text-2xl">
+              {newDemosCount}
+            </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs font-medium text-stone-500">Parents</p>
-            <p className="mt-1 text-2xl font-extrabold text-teal-700">{parents.length}</p>
+          <div className="rounded-2xl border border-stone-200 bg-white p-3 sm:p-4">
+            <p className="text-[11px] font-medium leading-tight text-stone-500 sm:text-xs">
+              Parents
+            </p>
+            <p className="mt-1 text-xl font-extrabold text-teal-700 sm:text-2xl">
+              {parents.length}
+            </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs font-medium text-stone-500">Students</p>
-            <p className="mt-1 text-2xl font-extrabold text-stone-900">{students.length}</p>
+          <div className="rounded-2xl border border-stone-200 bg-white p-3 sm:p-4">
+            <p className="text-[11px] font-medium leading-tight text-stone-500 sm:text-xs">
+              Students
+            </p>
+            <p className="mt-1 text-xl font-extrabold text-stone-900 sm:text-2xl">
+              {students.length}
+            </p>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:flex">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -501,17 +513,17 @@ export default function TutorDashboard() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                   active
                     ? 'border-teal-700 bg-teal-700 text-white shadow-xs'
                     : 'border-stone-200 bg-white text-stone-700 hover:border-teal-700 hover:text-teal-700'
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                {tab.label}
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{tab.label}</span>
                 {tab.badge !== null && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold sm:px-2 sm:text-[11px] ${
                       active ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'
                     }`}
                   >
@@ -674,9 +686,9 @@ export default function TutorDashboard() {
                   ) : (
                     <ul className="mt-3 divide-y divide-stone-100">
                       {parents.map((p) => (
-                        <li key={p.id} className="py-2.5 text-sm">
-                          <p className="font-semibold text-stone-900">{p.name}</p>
-                          <p className="text-xs text-stone-500">
+                        <li key={p.id} className="min-w-0 py-2.5 text-sm">
+                          <p className="break-words font-semibold text-stone-900">{p.name}</p>
+                          <p className="break-all text-xs text-stone-500">
                             {p.email}
                             {p.phone ? ` · ${p.phone}` : ''}
                           </p>
@@ -808,16 +820,16 @@ export default function TutorDashboard() {
                       {students.map((st) => (
                         <li
                           key={st.id}
-                          className="flex items-center justify-between gap-2 py-2.5 text-sm"
+                          className="flex items-center justify-between gap-3 py-2.5 text-sm"
                         >
-                          <div>
-                            <p className="font-semibold text-stone-900">
+                          <div className="min-w-0 flex-1">
+                            <p className="break-words font-semibold text-stone-900">
                               {st.name}{' '}
                               <span className="font-normal text-stone-500">
                                 · Class {st.studentClass}
                               </span>
                             </p>
-                            <p className="text-xs text-stone-500">
+                            <p className="break-words text-xs text-stone-500">
                               Parent: {st.parent?.name || '—'}
                               {st.subjects?.length ? ` · ${st.subjects.join(', ')}` : ''}
                             </p>
@@ -828,7 +840,7 @@ export default function TutorDashboard() {
                               setSelectedStudentId(st.id);
                               setActiveTab('records');
                             }}
-                            className="shrink-0 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+                            className="inline-flex min-h-[38px] shrink-0 items-center rounded-lg border border-stone-200 px-3 text-xs font-semibold text-teal-700 hover:bg-teal-50"
                           >
                             Records
                           </button>
@@ -883,7 +895,7 @@ export default function TutorDashboard() {
                         <CalendarCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
                         Record Attendance
                       </h3>
-                      <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                         <div>
                           <label className="block text-xs font-semibold text-stone-600">Date</label>
                           <input
@@ -949,7 +961,7 @@ export default function TutorDashboard() {
                         <LineChart className="h-4 w-4 text-teal-700" aria-hidden="true" />
                         Add Test Score
                       </h3>
-                      <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                         <div>
                           <label className="block text-xs font-semibold text-stone-600">
                             Subject
@@ -1042,7 +1054,7 @@ export default function TutorDashboard() {
                         <ClipboardCheck className="h-4 w-4 text-amber-600" aria-hidden="true" />
                         Assign Homework
                       </h3>
-                      <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                         <div>
                           <label className="block text-xs font-semibold text-stone-600">
                             Subject
@@ -1103,7 +1115,7 @@ export default function TutorDashboard() {
                         <MessageSquareText className="h-4 w-4 text-amber-600" aria-hidden="true" />
                         Add Short Remark
                       </h3>
-                      <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                         <div>
                           <label className="block text-xs font-semibold text-stone-600">
                             Subject (optional)
@@ -1188,8 +1200,10 @@ export default function TutorDashboard() {
                                   key={hw.id}
                                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-100 bg-stone-50 p-3 text-xs"
                                 >
-                                  <div>
-                                    <p className="font-semibold text-stone-900">{hw.title}</p>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="break-words font-semibold text-stone-900">
+                                      {hw.title}
+                                    </p>
                                     <p className="text-stone-500">
                                       {hw.subject} · Due {hw.dueDate}
                                     </p>
@@ -1200,7 +1214,7 @@ export default function TutorDashboard() {
                                       handleHomeworkStatusChange(hw.id, e.target.value)
                                     }
                                     aria-label={`Status for ${hw.title}`}
-                                    className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-semibold text-stone-800"
+                                    className="min-h-[40px] shrink-0 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-base font-semibold text-stone-800 sm:min-h-[32px] sm:text-xs"
                                   >
                                     {HOMEWORK_STATUSES.map((st) => (
                                       <option key={st} value={st}>
@@ -1226,12 +1240,14 @@ export default function TutorDashboard() {
                               {summary.attendance.slice(0, 8).map((att) => (
                                 <li
                                   key={att.id}
-                                  className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 px-3 py-2 text-xs"
+                                  className="flex items-center justify-between gap-2 rounded-xl border border-stone-100 bg-stone-50 px-3 py-2 text-xs"
                                 >
-                                  <span className="font-medium text-stone-700">
+                                  <span className="min-w-0 truncate font-medium text-stone-700">
                                     {att.date} · {att.subject}
                                   </span>
-                                  <StatusBadge status={att.status} />
+                                  <span className="shrink-0">
+                                    <StatusBadge status={att.status} />
+                                  </span>
                                 </li>
                               ))}
                             </ul>
@@ -1250,15 +1266,17 @@ export default function TutorDashboard() {
                               {summary.scores.slice(0, 8).map((sc) => (
                                 <li
                                   key={sc.id}
-                                  className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 px-3 py-2 text-xs"
+                                  className="flex items-center justify-between gap-2 rounded-xl border border-stone-100 bg-stone-50 px-3 py-2 text-xs"
                                 >
-                                  <div>
-                                    <p className="font-semibold text-stone-900">{sc.title}</p>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="break-words font-semibold text-stone-900">
+                                      {sc.title}
+                                    </p>
                                     <p className="text-stone-500">
                                       {sc.subject} · {sc.date}
                                     </p>
                                   </div>
-                                  <span className="rounded-lg bg-teal-50 px-2.5 py-1 font-bold text-teal-800">
+                                  <span className="shrink-0 rounded-lg bg-teal-50 px-2.5 py-1 font-bold text-teal-800">
                                     {sc.score}/{sc.maxScore}
                                   </span>
                                 </li>

@@ -23,20 +23,20 @@ const stepIcons = [CalendarCheck, UserCheck, BookOpen, LineChart];
 
 function HeroPreviewCard() {
   return (
-    <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-lg shadow-stone-200/60 sm:p-6">
-      <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-        <div>
+    <div className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-lg shadow-stone-200/60 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
             What parents see
           </p>
           <p className="text-sm font-bold text-stone-900">Read-Only Progress View</p>
         </div>
-        <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800">
+        <span className="shrink-0 rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800">
           Sample Layout
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
         <div className="rounded-xl bg-stone-50 p-3.5">
           <div className="flex items-center gap-1.5 text-xs font-medium text-stone-500">
             <CalendarCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
@@ -89,7 +89,7 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-stone-900">
+    <div className="min-h-screen bg-[#FAF9F6] pb-20 text-stone-900 md:pb-0">
       <Navbar />
 
       <main>
@@ -429,10 +429,10 @@ export default function LandingPage() {
                   </p>
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="flex items-center gap-2 hover:text-teal-700"
+                    className="flex min-w-0 items-center gap-2 hover:text-teal-700"
                   >
-                    <Mail className="h-4 w-4 text-teal-700" aria-hidden="true" />
-                    <span>{siteConfig.contact.email}</span>
+                    <Mail className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+                    <span className="break-all">{siteConfig.contact.email}</span>
                   </a>
                 </div>
               </div>
@@ -442,6 +442,28 @@ export default function LandingPage() {
       </main>
 
       <Footer />
+
+      {/* Mobile sticky bottom action bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-[#FAF9F6]/95 px-3 py-2.5 backdrop-blur-sm md:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2">
+          <Link
+            to="/demo"
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white shadow-sm active:bg-teal-800"
+          >
+            Book Free Demo
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm active:bg-emerald-700"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
