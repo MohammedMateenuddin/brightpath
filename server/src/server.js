@@ -21,4 +21,9 @@ async function startServer() {
   });
 }
 
-startServer();
+// On Vercel, Express runs as a serverless handler via default export instead of app.listen()
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
